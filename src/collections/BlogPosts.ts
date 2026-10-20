@@ -92,11 +92,25 @@ const BlogPosts: CollectionConfig = {
   slug: 'blog-posts',
   admin: {
     useAsTitle: 'title',
+    defaultColumns: ['title', 'published', 'date', 'tag'],
   },
   access: {
     read: () => true,
   },
   fields: [
+    {
+      // The weekly auto-publisher writes posts with this unchecked so a human
+      // approves before anything goes live. Existing posts predate the field
+      // and read back as null, so the frontend filters on `not_equals false`
+      // rather than `equals true` — null must stay visible.
+      name: 'published',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Uncheck to hide from the site. Auto-drafted posts start unchecked.',
+      },
+    },
     {
       name: 'tag',
       type: 'text',
