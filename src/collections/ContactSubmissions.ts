@@ -121,10 +121,12 @@ import { sendDynamicContactNotification, sendDynamicAutoReply } from '@/utils/em
 const ContactSubmissions: CollectionConfig = {
   slug: 'contact-submissions',
   access: {
-    read: () => true,
+    // Submissions hold customer names and phone numbers: logged-in users only.
+    // The website only ever creates them.
+    read: ({ req }) => Boolean(req.user),
     create: () => true,
     update: () => false,
-    delete: () => true,
+    delete: ({ req }) => Boolean(req.user),
   },
   admin: {
     useAsTitle: 'id',
